@@ -64,7 +64,69 @@ Example of the updated request body:
 - The API must return the corresponding error message described in Section 5.
 - The system must not create a user account if the date of birth fails validation.
 
-## 7. Open Questions
+## 7. Response Examples
+
+### 7.1. Missing field
+
+HTTP Status: `400 Bad Request`
+
+```json
+{
+  "code": "VALIDATION_ERROR",
+  "message": "Date of birth is required."
+}
+```
+
+### 7.2. Empty value
+
+HTTP Status: `400 Bad Request`
+
+```json
+{
+  "code": "VALIDATION_ERROR",
+  "message": "Date of birth cannot be empty."
+}
+```
+
+### 7.3. Invalid format
+
+HTTP Status: `400 Bad Request`
+
+```json
+{
+  "code": "VALIDATION_ERROR",
+  "message": "Invalid date format. Please use YYYY-MM-DD."
+}
+```
+
+### 7.4. Invalid calendar date
+
+HTTP Status: `400 Bad Request`
+
+```json
+{
+  "code": "VALIDATION_ERROR",
+  "message": "Invalid date of birth. Please enter a correct date of birth."
+}
+```
+
+### 7.5. Future date
+
+HTTP Status: `400 Bad Request`
+
+```json
+{
+  "code": "VALIDATION_ERROR",
+  "message": "Date of birth cannot be in the future."
+}
+```
+
+### 7.6. Under 18
+
+The expected response depends on business clarification.
+
+
+## 8. Open Questions
 
 The following point requires confirmation from the business:
 
